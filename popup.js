@@ -1,6 +1,5 @@
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
-const templates = document.querySelector("#templates");
 const enabled = document.querySelector("#enabled");
 const pill = document.querySelector("#pill");
 const status = document.querySelector("#status");
@@ -16,7 +15,6 @@ function when(iso) {
 function paint(state) {
   email.value = state.email || "";
   password.value = state.password || "";
-  templates.value = state.templates || "";
   enabled.checked = Boolean(state.enabled);
   pill.textContent = state.enabled ? "вкл" : "выкл";
   pill.className = state.enabled ? "on" : "";
@@ -24,7 +22,7 @@ function paint(state) {
   status.textContent = [
     state.lastError ? `Ошибка: ${state.lastError}` : `Последний проход: ${when(state.lastRun)}`,
     `анкет ${state.profiles || 0}`,
-    `в списке было ${state.lastFound || 0}`,
+    `заготовок ${state.templateCount || 200}`,
     `отписано всего ${state.sentCount || 0}`,
     names ? `профили: ${names}` : "",
   ]
@@ -50,7 +48,6 @@ document.querySelector("#save").addEventListener("click", async () => {
     type: "save",
     email: email.value,
     password: password.value,
-    templates: templates.value,
     enabled: enabled.checked,
   });
   if (!result?.ok && result?.error) status.textContent = result.error;
