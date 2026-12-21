@@ -22,7 +22,7 @@ function paint(state) {
   status.textContent = [
     state.lastError ? `Ошибка: ${state.lastError}` : `Последний проход: ${when(state.lastRun)}`,
     `анкет ${state.profiles || 0}`,
-    `заготовок ${state.templateCount || 200}`,
+    `заготовок ${state.templateCount || 0}`,
     `отписано всего ${state.sentCount || 0}`,
     names ? `профили: ${names}` : "",
   ]

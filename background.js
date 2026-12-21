@@ -1,3 +1,5 @@
+importScripts("templates.js");
+
 const API = "https://api.helper-app.com/";
 const ALARM = "new-limits-tick";
 const PERIOD = 1;
@@ -217,8 +219,8 @@ async function tick() {
   const state = await readState();
   try {
     if (!state.enabled) return { ok: true, skipped: "off" };
-    const texts = templatesOf(state.templates);
-    if (!texts.length) throw new Error("Нет текста. Впиши хотя бы одну заготовку.");
+    const book = typeof TEMPLATES_BY_TU === "object" && TEMPLATES_BY_TU ? TEMPLATES_BY_TU : {};
+    if (!Object.keys(book).length) throw new Error("Заготовки не загрузились");
     if (!state.access) await login(state);
     try {
       await keepSession(state);
@@ -228,21 +230,21 @@ async function tick() {
     }
     const rows = await listNewLimits(state);
     const sent = new Set(state.sentKeys || []);
-    let cursor = Number(state.cursor) || 0;
     let made = 0;
     for (const row of rows) {
       const key = keyOf(row);
       if (sent.has(key)) continue;
-      const text = texts[cursor % texts.length];
-      cursor += 1;
+      const own = book[String(row.tuId)] || [];
+      if (!own.length) {
+        await remember(state, `нет своей заготовки ${row.tuId}`);
+        continue;
+      }
       try {
-        await sendOne(row, text);
+        await sendOne(row, own[0]);
       } catch (error) {
-        if (error.banned && texts.length > 1) {
+        if (error.banned && own.length > 1) {
           try {
-            const next = texts[cursor % texts.length];
-            cursor += 1;
-            await sendOne(row, next);
+            await sendOne(row, own[1]);
           } catch (again) {
             await remember(state, `${row.ruId}: ${again.message}`);
             continue;
@@ -258,7 +260,6 @@ async function tick() {
       await remember(state, `${tu?.name || row.tuId} → ${row.ruId}`);
       await patch({
         sentKeys: [...sent].slice(-4000),
-        cursor,
         sentCount: Number(state.sentCount || 0) + made,
       });
       await new Promise((resolve) => setTimeout(resolve, 220));
@@ -267,7 +268,6 @@ async function tick() {
     const sentCount = Number(state.sentCount || 0) + made;
     await patch({
       sentKeys,
-      cursor,
       sentCount,
       lastRun: new Date().toISOString(),
       lastError: "",
@@ -305,7 +305,6 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       .set({
         email: norm(message.email),
         password: String(message.password || ""),
-        templates: String(message.templates || ""),
         enabled: Boolean(message.enabled),
         access: "",
         refresh: "",
@@ -327,8 +326,8 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       sendResponse({
         email: state.email,
         password: state.password,
-        templates: state.templates,
         enabled: state.enabled,
+        templateCount: Object.keys(TEMPLATES_BY_TU || {}).length,
         profiles: (state.tus || []).length,
         profileNames: (state.tus || []).map((tu) => tu.name),
         sentCount: state.sentCount || 0,
