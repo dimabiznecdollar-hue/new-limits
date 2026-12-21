@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "New Limits",
+  "version": "1.0.0",
+  "description": "Фоновая отписка новых лимитов на всех анкетах. Кабинет открывать не нужно.",
+  "permissions": ["alarms", "storage", "cookies"],
+  "host_permissions": ["https://api.helper-app.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "New Limits",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+  font: 13px/1.4 "Segoe UI", sans-serif;
+  background: #12171d;
+  color: #e8eef5;
+}
+body {
+  width: 340px;
+  margin: 0;
+  padding: 14px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header strong {
+  font-size: 15px;
+}
+#pill {
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #2a333d;
+  color: #9aabbb;
+}
+#pill.on {
+  background: #143226;
+  color: #8ee0b2;
+}
+.hint {
+  margin: 8px 0 12px;
+  color: #9aabbb;
+}
+label {
+  display: block;
+  margin: 0 0 8px;
+  color: #b7c4d1;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  border: 1px solid #2c3844;
+  border-radius: 8px;
+  background: #0e141a;
+  color: inherit;
+  padding: 8px;
+}
+textarea {
+  resize: vertical;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.check input {
+  width: auto;
+  margin: 0;
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+button {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+  background: #2f7dff;
+  color: white;
+  cursor: pointer;
+}
+button.ghost {
+  background: #24303b;
+}
+#status {
+  min-height: 1.2em;
+  color: #d5deea;
+}
+#log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 140px;
+  overflow: auto;
+}
+#log li {
+  padding: 4px 0;
+  border-top: 1px solid #24303b;
+  color: #b7c4d1;
+}

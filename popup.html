@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>New Limits</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <strong>New Limits</strong>
+      <span id="pill">выкл</span>
+    </header>
+    <p class="hint">Кабинет не открывается. Пока Chrome запущен, раз в минуту проверяются все анкеты, включая новые.</p>
+    <label>Почта <input id="email" type="email" autocomplete="username" /></label>
+    <label>Пароль <input id="password" type="password" autocomplete="current-password" /></label>
+    <label>Заготовки, каждая с новой строки <textarea id="templates" rows="6" placeholder="Первая заготовка&#10;Вторая заготовка"></textarea></label>
+    <label class="check"><input id="enabled" type="checkbox" /> Работать в фоне</label>
+    <div class="row">
+      <button id="save" type="button">Сохранить и запустить</button>
+      <button id="once" type="button" class="ghost">Проверить сейчас</button>
+    </div>
+    <p id="status"></p>
+    <ul id="log"></ul>
+    <script src="popup.js"></script>
+  </body>
+</html>
